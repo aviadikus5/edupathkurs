@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPath — Онлайн-курсы</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Inter (body) + Space Grotesk (display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== ШАПКА ===================== -->
+  <header class="header">
+    <div class="container header__inner">
+
+      <!-- Логотип -->
+      <a href="#" class="logo" onclick="showPage('home')">
+        <span class="logo__icon">✦</span>
+        <span class="logo__text">EduPath</span>
+      </a>
+
+      <!-- Навигация -->
+      <nav class="nav" id="nav">
+        <a href="#" class="nav__link" onclick="showPage('home')">Басты Бет</a>
+        <a href="#" class="nav__link" onclick="showPage('courses')">Курстар</a>
+        <a href="#" class="nav__link" onclick="showPage('history')">Нәтиже</a>
+      </nav>
+
+      <!-- Кнопки справа -->
+      <div class="header__actions">
+        <!-- Переключатель темы -->
+        <button class="theme-toggle" id="themeToggle" title="Сменить тему">
+          <span class="theme-toggle__icon">🌙</span>
+        </button>
+        <!-- Бургер для мобильных -->
+        <button class="burger" id="burger" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== ГЛАВНАЯ СТРАНИЦА ===================== -->
+  <main id="page-home" class="page active">
+
+    <!-- Баннер / Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__badge">🎓 500-ден жуық студенттер оқып жатыр.</div>
+        <h1 class="hero__title">
+          Нәтиже,<br/>
+          <span class="hero__accent">беретін білім</span>
+        </h1>
+        <p class="hero__sub">
+          Ислам негіздерін үйренуге арналған курстар.
+          Өз қарқыныңмен білім ал — сабақтарды оқып, тесттерден өтіп, жетістігіңді бақыла.    
+        </p>
+        <div class="hero__cta">
+          <button class="btn btn--primary btn--lg" onclick="showPage('courses')">
+            Сабақты бастау →
+          </button>
+          <button class="btn btn--ghost btn--lg" onclick="showPage('history')">
+            Менім нәтижем
+          </button>
+        </div>
+        <!-- Декоративные карточки-бейджи -->
+        <div class="hero__stats">
+          <div class="stat-card"><strong>12</strong><span>курстар</span></div>
+          <div class="stat-card"><strong>48</strong><span>тестер</span></div>
+          <div class="stat-card"><strong>100%</strong><span>нәтиже</span></div>
+        </div>
+      </div>
+      <!-- Декоративный blob -->
+      <div class="hero__blob" aria-hidden="true"></div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features">
+      <div class="container">
+        <p class="section-eyebrow">Неге EduPath</p>
+        <h2 class="section-title">Оқу, артық сөзсіз</h2>
+        <div class="features__grid">
+
+          <div class="feature-card">
+            <div class="feature-card__icon">⚡</div>
+            <h3>Жылдам бастау</h3>
+            <p>Курсты таңда — бірден іске кіріс. Ешқандай тіркелу жоқ, ешқандай жазылым жоқ.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">🎯</div>
+            <h3>Нәтижесі бар тесттер</h3>
+            <p>Әр курстан кейін — тексеру тесті. Не меңгергеніңді бірден көресің.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">📊</div>
+            <h3>Прогресс тарихы</h3>
+            <p>Барлық нәтижелер браузерде сақталады. Кез келген уақытта қайта оралып, қайталауға болады.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">🌙</div>
+            <h3>Қараңғы тақырып</h3>
+            <p>Кешке оқы — көз шаршамайды. Ауыстырғыш жоғарғы бөлімде орналасқан.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== СТРАНИЦА КУРСОВ ===================== -->
+  <main id="page-courses" class="page">
+    <div class="container">
+      <p class="section-eyebrow">Барлық курстар</p>
+      <h2 class="section-title">Бағытты таңда</h2>
+      <!-- Карточки курсов рендерятся через JS -->
+      <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+  </main>
+
+  <!-- ===================== СТРАНИЦА ТЕСТА ===================== -->
+  <main id="page-quiz" class="page">
+    <div class="container quiz-wrap">
+
+      <!-- Шапка теста -->
+      <div class="quiz-header">
+        <button class="btn btn--ghost btn--sm" onclick="showPage('courses')">← Қайта оралу</button>
+        <h2 class="quiz-header__title" id="quizTitle">Тест</h2>
+        <div class="quiz-header__progress">
+          <span id="quizProgress">Сұрақ 1 / 5</span>
+        </div>
+      </div>
+
+      <!-- Прогресс-бар -->
+      <div class="progress-bar"><div class="progress-bar__fill" id="progressFill"></div></div>
+
+      <!-- Содержимое теста -->
+      <div id="quizContent"></div>
+
+    </div>
+  </main>
+
+  <!-- ===================== СТРАНИЦА ИСТОРИИ ===================== -->
+  <main id="page-history" class="page">
+    <div class="container">
+      <p class="section-eyebrow">Сенің нәтижен</p>
+      <h2 class="section-title">Нәтиже</h2>
+      <div id="historyContent"></div>
+    </div>
+  </main>
+
+  <!-- ===================== ПОДВАЛ ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="logo"><span class="logo__icon">✦</span><span class="logo__text">EduPath</span></span>
+      <p class="footer__copy">© 2026 EduPath. Әр-күні оқы.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
